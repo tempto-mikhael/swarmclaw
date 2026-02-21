@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  swarmclaw:
+    build: .
+    image: swarmclaw:latest
+    ports:
+      - "4000:4000"
+    env_file:
+      - .env
+    environment:
+      - PORT=4000
+      - MIX_ENV=prod
+      - DB_PATH=/app/data/memory.db
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped

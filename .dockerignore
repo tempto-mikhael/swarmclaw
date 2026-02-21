@@ -1,0 +1,12 @@
+_build
+deps
+*.ez
+*.beam
+.elixir_ls
+.vscode
+.git
+*.db
+*.log
+docker-compose.yml
+test
+scripts
