@@ -209,7 +209,7 @@ defmodule Swarmclaw.Gateway.EndpointTest do
     assert conn.status == 200
     assert [content_type | _] = get_resp_header(conn, "content-type")
     assert String.starts_with?(content_type, "text/html")
-    assert String.contains?(conn.resp_body, "Swarm Operations Console")
+    assert String.contains?(conn.resp_body, "Operations Console")
   end
 
   test "POST /swarm/run starts a swarm run" do

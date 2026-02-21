@@ -59,8 +59,11 @@ defmodule Swarmclaw.Application do
       # MCP protocol client — connects to configured MCP tool servers
       {Swarmclaw.Tools.MCP, []},
 
+      # Agent Restorer — restores persisted agents from DB on startup
+      {Swarmclaw.Agent.Restorer, []},
+
       # Gateway HTTP endpoints
-      {Plug.Cowboy, scheme: :http, plug: Swarmclaw.Gateway.Endpoint, options: [port: gateway_port()]}
+      {Plug.Cowboy, scheme: :http, plug: Swarmclaw.Gateway.Endpoint, options: [port: gateway_port(), ip: gateway_ip()]}
     ]
 
     opts = [strategy: :one_for_all, name: Swarmclaw.Supervisor]
@@ -68,6 +71,11 @@ defmodule Swarmclaw.Application do
   end
 
   defp gateway_port do
-    System.get_env("PORT") || "4000" |> String.to_integer()
+    Application.get_env(:swarmclaw, :gateway_port) ||
+      ((System.get_env("PORT") || "4000") |> String.to_integer())
+  end
+
+  defp gateway_ip do
+    Application.get_env(:swarmclaw, :gateway_ip, {127, 0, 0, 1})
   end
 end

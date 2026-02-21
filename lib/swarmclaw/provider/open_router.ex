@@ -47,8 +47,8 @@ defmodule Swarmclaw.Provider.OpenRouter do
     site_url  = Keyword.get(config, :site_url, "https://swarmclaw.dev")
     app_name  = Keyword.get(config, :app_name, "swarmclaw")
     provider_cfg = Application.get_env(@app, Swarmclaw.Provider, [])
-    timeout_ms = Keyword.get(options, :timeout_ms, Keyword.get(provider_cfg, :timeout_ms, 30_000))
-    retries    = Keyword.get(options, :retries, Keyword.get(provider_cfg, :retries, 2))
+    timeout_ms = Keyword.get(options, :timeout_ms, Keyword.get(provider_cfg, :timeout_ms, 60_000))
+    retries    = Keyword.get(options, :retries, Keyword.get(provider_cfg, :retries, 3))
     retry_backoff_ms = Keyword.get(options, :retry_backoff_ms,
                          Keyword.get(provider_cfg, :retry_backoff_ms, 300))
     max_tokens = Keyword.get(options, :max_tokens, 4096)
@@ -189,6 +189,11 @@ defmodule Swarmclaw.Provider.OpenRouter do
 
   defp do_request_with_retry(fun, retries, backoff) do
     case safe_request(fun) do
+      {:ok, %{status: status}} = ok when status < 400 -> ok
+      {:ok, %{status: 429}} = _rate_limited ->
+        Logger.warning("OpenRouter 429 rate-limited, retrying in #{backoff}ms...")
+        Process.sleep(backoff)
+        do_request_with_retry(fun, retries - 1, backoff * 2)
       {:ok, %{status: status}} = ok when status < 500 -> ok
       {:ok, _} = _retriable ->
         Process.sleep(backoff)

@@ -54,7 +54,7 @@ defmodule Swarmclaw.Agent do
 
     state = %{
       id: agent_id,
-      history: [],
+      history: Keyword.get(opts, :history, []),
       provider: provider_mod,
       provider_options: Keyword.get(opts, :provider_options, []),
       system_prompt: Keyword.get(opts, :system_prompt, "You are a helpful autonomous agent."),
@@ -140,6 +140,9 @@ defmodule Swarmclaw.Agent do
             Swarmclaw.Channel.Router.send(channel, chat_id, assistant_text)
           end
         end
+
+        # Persist conversation history to DB (async, non-blocking)
+        Task.start(fn -> Swarmclaw.Agent.Store.save_history(state.id, history) end)
 
         {:noreply, %{state | history: history, active_tasks: new_tasks}}
 

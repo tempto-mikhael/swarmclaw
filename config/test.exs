@@ -9,3 +9,6 @@ config :swarmclaw, Swarmclaw.Repo,
 
 config :swarmclaw, Swarmclaw.Tools.Approval,
   prompt_module: Swarmclaw.Tools.Approval.PromptAutoYes
+
+# Use a different port for tests so they don't conflict with a running dev instance
+config :swarmclaw, gateway_port: 4099

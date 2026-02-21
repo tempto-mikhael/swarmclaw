@@ -1,0 +1,30 @@
+{
+  "build": {
+    "beforeDevCommand": "powershell -ExecutionPolicy Bypass -File scripts\\start-backend.ps1",
+    "devPath": "http://127.0.0.1:4000/swarm",
+    "distDir": "src"
+  },
+  "package": {
+    "productName": "Swarmclaw",
+    "version": "0.1.0"
+  },
+  "tauri": {
+    "windows": [
+      {
+        "title": "Swarmclaw",
+        "width": 1320,
+        "height": 840,
+        "resizable": true
+      }
+    ],
+    "allowlist": {
+      "all": false
+    },
+    "bundle": {
+      "active": true,
+      "targets": "all",
+      "identifier": "dev.swarmclaw.desktop",
+      "icon": []
+    }
+  }
+}

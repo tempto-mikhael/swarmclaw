@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Swarmclaw Desktop</title>
+    <style>
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #0b1020;
+        color: #e6ecff;
+        display: grid;
+        place-items: center;
+        height: 100vh;
+      }
+      .card {
+        background: #121a2b;
+        border: 1px solid #27324f;
+        border-radius: 12px;
+        padding: 24px 28px;
+        width: min(520px, 90vw);
+        text-align: center;
+      }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      p { font-size: 13px; color: #93a1c8; margin: 8px 0; }
+      a { color: #7aa2ff; text-decoration: none; }
+      .spinner {
+        width: 28px; height: 28px; border-radius: 50%;
+        border: 3px solid rgba(122,162,255,.2); border-top-color: #7aa2ff;
+        margin: 16px auto 8px; animation: spin 1s linear infinite;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Starting Swarmclaw…</h1>
+      <div class="spinner"></div>
+      <p>If the UI does not load automatically, click:</p>
+      <p><a href="http://127.0.0.1:4000/swarm">Open Swarmclaw Console</a></p>
+    </div>
+    <script>
+      const target = "http://127.0.0.1:4000/swarm";
+      setTimeout(() => { window.location.href = target; }, 1200);
+    </script>
+  </body>
+</html>

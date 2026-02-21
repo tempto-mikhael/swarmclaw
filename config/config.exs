@@ -12,6 +12,9 @@ config :swarmclaw, Swarmclaw.Repo,
   stacktrace: true,
   show_sensitive_data_on_connection_error: false
 
+# Bind Gateway to loopback for desktop+tunnel mode (Option B)
+config :swarmclaw, :gateway_ip, {127, 0, 0, 1}
+
 config :swarmclaw, ecto_repos: [Swarmclaw.Repo]
 
 config :swarmclaw, Swarmclaw.Tools.Policy,
@@ -166,7 +169,7 @@ config :swarmclaw, Swarmclaw.Tools.MCP,
 # Set OPENROUTER_API_KEY and optionally choose a default model.
 config :swarmclaw, Swarmclaw.Provider.OpenRouter,
   api_key: System.get_env("OPENROUTER_API_KEY"),
-  default_model: "anthropic/claude-sonnet-4",
+  default_model: "nvidia/nemotron-nano-9b-v2:free",
   site_url: "https://swarmclaw.dev",
   app_name: "swarmclaw"
 
